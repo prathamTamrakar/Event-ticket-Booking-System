@@ -5,24 +5,25 @@
 
  RUN  v3.2.7 C:/Users/prath/OneDrive/Desktop/Event Booking System/frontend
 
- ✓ tests/discover.test.tsx (4 tests) 3307ms
-   ✓ Discover Events & Booking Modal > shows loading skeleton, then renders upcoming, sold-out, and past event states  721ms
-   ✓ Discover Events & Booking Modal > submits search filters and validates inverted price range before calling API  1306ms
-   ✓ Discover Events & Booking Modal > validates booking ticket quantity, updates total, and reduces seats after booking  1046ms
- ✓ tests/admin.test.tsx (3 tests) 3241ms
-   ✓ Admin Dashboard & Event Management UI > displays upcoming and past indicators, adds seats, and deletes events  1621ms
-   ✓ Admin Dashboard & Event Management UI > creates a new event and redirects back to Admin Dashboard  1226ms
-   ✓ Admin Dashboard & Event Management UI > loads and updates an existing event on EditEventPage  391ms
- ✓ tests/auth.test.tsx (5 tests) 2493ms
-   ✓ Frontend Authentication & Role-Based Navigation > validates registration inputs and shows error without calling API  900ms
-   ✓ Frontend Authentication & Role-Based Navigation > submits registration, disables button while pending, and navigates on success  845ms
-   ✓ Frontend Authentication & Role-Based Navigation > displays API error when login fails  662ms
- ✓ tests/bookings.test.tsx (3 tests) 487ms
- ✓ tests/App.test.tsx (1 test) 500ms
-   ✓ App shell > renders Eventora navigation and redirects unauthenticated root visits to Sign in  493ms
+ ✓ tests/auth.test.tsx (6 tests) 3124ms
+   ✓ Frontend Authentication & Role-Based Navigation > validates registration inputs and shows error without calling API  1033ms
+   ✓ Frontend Authentication & Role-Based Navigation > submits registration, disables button while pending, and navigates on success  1143ms
+   ✓ Frontend Authentication & Role-Based Navigation > displays API error when login fails  679ms
+ ✓ tests/admin.test.tsx (3 tests) 2645ms
+   ✓ Admin Dashboard & Event Management UI > displays upcoming and past indicators, adds seats, and deletes events  1159ms
+   ✓ Admin Dashboard & Event Management UI > creates a new event and redirects back to Admin Dashboard  1170ms
+   ✓ Admin Dashboard & Event Management UI > loads and updates an existing event on EditEventPage  312ms
+ ✓ tests/discover.test.tsx (4 tests) 1827ms
+   ✓ Discover Events & Booking Modal > shows loading skeleton, then renders upcoming, sold-out, and past event states  302ms
+   ✓ Discover Events & Booking Modal > submits search filters and validates inverted price range before calling API  749ms
+   ✓ Discover Events & Booking Modal > validates booking ticket quantity, updates total, and reduces seats after booking  645ms
+ ✓ tests/bookings.test.tsx (3 tests) 1097ms
+   ✓ My Bookings Page > renders booking details and enforces cancellation button eligibility states  546ms
+   ✓ My Bookings Page > requires confirmation and updates booking status after cancellation  434ms
+ ✓ tests/App.test.tsx (1 test) 276ms
 
  Test Files  5 passed (5)
-      Tests  16 passed (16)
-   Start at  19:07:27
-   Duration  41.32s (transform 995ms, setup 3.19s, collect 11.09s, tests 10.03s, environment 12.77s, prepare 1.26s)
+      Tests  17 passed (17)
+   Start at  19:21:36
+   Duration  36.88s (transform 827ms, setup 2.56s, collect 6.98s, tests 8.97s, environment 14.06s, prepare 1.54s)
 
