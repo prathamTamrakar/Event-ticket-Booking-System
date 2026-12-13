@@ -1,24 +1,15 @@
 import { Route, Routes } from 'react-router-dom';
-import { Layout } from './components/Layout';
 import { ProtectedRoute } from './components/ProtectedRoute';
 import { AuthProvider } from './context/AuthContext';
 import { ToastProvider } from './context/ToastContext';
 import { AdminDashboardPage } from './pages/AdminDashboardPage';
+import { CreateEventPage } from './pages/CreateEventPage';
 import { DiscoverEventsPage } from './pages/DiscoverEventsPage';
+import { EditEventPage } from './pages/EditEventPage';
 import { LoginPage } from './pages/LoginPage';
 import { MyBookingsPage } from './pages/MyBookingsPage';
 import { NotFoundPage } from './pages/NotFoundPage';
 import { RegisterPage } from './pages/RegisterPage';
-
-function PlaceholderPage({ title }: { title: string }) {
-  return (
-    <Layout>
-      <div className="rounded-xl border border-slate-200 bg-white p-8 shadow-sm">
-        <h1 className="text-2xl font-semibold text-slate-900">{title}</h1>
-      </div>
-    </Layout>
-  );
-}
 
 export function AppRoutes() {
   return (
@@ -54,7 +45,7 @@ export function AppRoutes() {
         path="/admin/events/new"
         element={
           <ProtectedRoute requiredRole="ADMIN">
-            <PlaceholderPage title="Create Event" />
+            <CreateEventPage />
           </ProtectedRoute>
         }
       />
@@ -62,7 +53,7 @@ export function AppRoutes() {
         path="/admin/events/:id/edit"
         element={
           <ProtectedRoute requiredRole="ADMIN">
-            <PlaceholderPage title="Edit Event" />
+            <EditEventPage />
           </ProtectedRoute>
         }
       />
