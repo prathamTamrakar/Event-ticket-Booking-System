@@ -37,6 +37,17 @@ export const eventIdParamSchema = z.object({
   id: z.string().uuid('Invalid event id'),
 });
 
+export const addSeatsSchema = z.object({
+  seats: z
+    .number({
+      required_error: 'seats is required',
+      invalid_type_error: 'seats must be a positive integer',
+    })
+    .int('seats must be a whole number')
+    .positive('seats must be at least 1')
+    .max(1000000, 'seats exceeds maximum allowed'),
+});
+
 const emptyToUndefined = (value: unknown): unknown => {
   if (typeof value === 'string' && value.trim() === '') {
     return undefined;

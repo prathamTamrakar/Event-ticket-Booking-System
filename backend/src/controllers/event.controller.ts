@@ -1,6 +1,7 @@
 import type { NextFunction, Request, Response } from 'express';
 import { eventService } from '../services/event.service';
 import {
+  addSeatsSchema,
   createEventSchema,
   eventIdParamSchema,
   searchEventsQuerySchema,
@@ -57,6 +58,17 @@ export const eventController = {
       const { id } = eventIdParamSchema.parse(req.params);
       await eventService.deleteEvent(id);
       res.status(200).json({ message: 'Event deleted successfully' });
+    } catch (error) {
+      next(error);
+    }
+  },
+
+  async addSeats(req: Request, res: Response, next: NextFunction): Promise<void> {
+    try {
+      const { id } = eventIdParamSchema.parse(req.params);
+      const { seats } = addSeatsSchema.parse(req.body);
+      const event = await eventService.addSeats(id, seats);
+      res.status(200).json({ event });
     } catch (error) {
       next(error);
     }

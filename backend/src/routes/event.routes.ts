@@ -13,3 +13,4 @@ eventRouter.post('/', requireRole('ADMIN'), eventController.create);
 eventRouter.put('/:id', requireRole('ADMIN'), eventController.update);
 eventRouter.delete('/:id', requireRole('ADMIN'), eventController.remove);
 eventRouter.post('/:id/book', bookingController.book);
+eventRouter.post('/:id/add-seats', requireRole('ADMIN'), eventController.addSeats);

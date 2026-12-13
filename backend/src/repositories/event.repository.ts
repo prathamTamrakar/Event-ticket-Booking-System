@@ -106,4 +106,15 @@ export const eventRepository = {
       data: { deletedAt: new Date() },
     });
   },
+
+  async addSeats(id: string, seats: number): Promise<Event | null> {
+    const result = await prisma.event.updateMany({
+      where: { id, deletedAt: null },
+      data: { seatsAvailable: { increment: seats } },
+    });
+    if (result.count === 0) {
+      return null;
+    }
+    return prisma.event.findUnique({ where: { id } });
+  },
 };

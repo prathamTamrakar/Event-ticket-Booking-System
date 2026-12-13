@@ -86,4 +86,12 @@ export const eventService = {
 
     await eventRepository.softDelete(id);
   },
+
+  async addSeats(id: string, seats: number): Promise<EventDto> {
+    const updated = await eventRepository.addSeats(id, seats);
+    if (!updated) {
+      throw new NotFoundError('Event not found');
+    }
+    return toEventDto(updated);
+  },
 };
