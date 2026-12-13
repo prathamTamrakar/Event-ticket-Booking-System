@@ -3,7 +3,7 @@ import userEvent from '@testing-library/user-event';
 import { MemoryRouter } from 'react-router-dom';
 import { beforeEach, describe, expect, it, vi } from 'vitest';
 import App from '../src/App';
-import { authApi, TOKEN_STORAGE_KEY, USER_STORAGE_KEY } from '../src/services/api';
+import { authApi, eventsApi, TOKEN_STORAGE_KEY, USER_STORAGE_KEY } from '../src/services/api';
 
 function renderAt(route: string) {
   return render(
@@ -17,6 +17,7 @@ describe('Frontend Authentication & Role-Based Navigation', () => {
   beforeEach(() => {
     localStorage.clear();
     vi.restoreAllMocks();
+    vi.spyOn(eventsApi, 'list').mockResolvedValue([]);
   });
 
   it('validates registration inputs and shows error without calling API', async () => {
@@ -91,7 +92,7 @@ describe('Frontend Authentication & Role-Based Navigation', () => {
     });
   });
 
-  it('hides Admin Dashboard link and blocks /admin route for normal USER', () => {
+  it('hides Admin Dashboard link and blocks /admin route for normal USER', async () => {
     localStorage.setItem(TOKEN_STORAGE_KEY, 'user-token');
     localStorage.setItem(
       USER_STORAGE_KEY,
@@ -107,7 +108,10 @@ describe('Frontend Authentication & Role-Based Navigation', () => {
     renderAt('/admin');
 
     expect(screen.queryByRole('link', { name: /admin dashboard/i })).not.toBeInTheDocument();
-    expect(screen.getByRole('heading', { name: /discover events/i })).toBeInTheDocument();
+    await waitFor(() => {
+      expect(screen.getByRole('heading', { name: /discover events/i })).toBeInTheDocument();
+      expect(screen.getByText(/no events found/i)).toBeInTheDocument();
+    });
   });
 
   it('shows Admin Dashboard link and renders /admin for ADMIN user', () => {

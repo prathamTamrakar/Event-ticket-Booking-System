@@ -43,9 +43,8 @@ export function EventCard({ event, onBookClick }: EventCardProps) {
               {soldOut ? (
                 <span className="font-medium text-rose-600">Sold out</span>
               ) : (
-                <span>
-                  <strong className="font-medium text-slate-900">{event.seatsAvailable}</strong>{' '}
-                  {event.seatsAvailable === 1 ? 'seat' : 'seats'} left
+                <span className="font-medium text-slate-800">
+                  {event.seatsAvailable} {event.seatsAvailable === 1 ? 'seat' : 'seats'} left
                 </span>
               )}
             </dd>
