@@ -114,7 +114,7 @@ describe('Frontend Authentication & Role-Based Navigation', () => {
     });
   });
 
-  it('shows Admin Dashboard link and renders /admin for ADMIN user', () => {
+  it('shows Admin Dashboard link and renders /admin for ADMIN user', async () => {
     localStorage.setItem(TOKEN_STORAGE_KEY, 'admin-token');
     localStorage.setItem(
       USER_STORAGE_KEY,
@@ -130,6 +130,9 @@ describe('Frontend Authentication & Role-Based Navigation', () => {
     renderAt('/admin');
 
     expect(screen.getByRole('link', { name: /admin dashboard/i })).toBeInTheDocument();
-    expect(screen.getByRole('heading', { name: /admin dashboard/i })).toBeInTheDocument();
+    await waitFor(() => {
+      expect(screen.getByRole('heading', { name: /admin dashboard/i })).toBeInTheDocument();
+      expect(screen.getByText(/no events created yet/i)).toBeInTheDocument();
+    });
   });
 });
