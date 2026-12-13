@@ -1,6 +1,7 @@
 import cors from 'cors';
 import express, { type Application } from 'express';
 import { env } from './config/env';
+import { errorHandler } from './middleware/errorHandler';
 
 export function createApp(): Application {
   const app = express();
@@ -16,6 +17,8 @@ export function createApp(): Application {
   app.get('/api/health', (_req, res) => {
     res.status(200).json({ status: 'ok' });
   });
+
+  app.use(errorHandler);
 
   return app;
 }
