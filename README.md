@@ -298,20 +298,6 @@ All protected endpoints require `Authorization: Bearer <token>`.
 
 ---
 
-## Screenshots
-
-Live browser screenshots are pending Chrome remote debugging connection (`chrome://inspect/#remote-debugging`) and will be added to `screenshots/` once captured.
-
----
-
-## Known Limitations
-
-- `prompts/` currently contains export instructions; complete unedited AI session history must be exported manually by the repository author before final submission.
-- Live browser screenshots in `screenshots/` are pending Chrome remote debugging enablement or manual capture.
-- Deployment (Phase 12) has not been executed, as local verification was prioritized first.
-
----
-
 ## My AI Usage
 
 Google Antigravity was used as a pair-programming assistant throughout this project:

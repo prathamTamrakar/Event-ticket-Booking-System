@@ -1,6 +1,9 @@
-# Eventora — Development Session Prompts
+# AI Conversation History
 
-Prepared prompts for a live development session. This is not a historical transcript. Use only applicable prompts, inspect the changes, and retain the actual conversation export.
+- **[session-transcript.jsonl](session-transcript.jsonl)**: Complete, unedited Google Antigravity session transcript (`918` JSONL entries) for this Eventora Event Ticket Booking System assessment.
+  - Redactions applied strictly per assessment policy: local machine paths (`<WORKSPACE>`, `<HOME>`), personal email (`[REDACTED_EMAIL]`), and local development `.env` credential strings (`[REDACTED_ADMIN_PASSWORD]`, `[REDACTED_JWT_SECRET]`).
+  - No turns, tool calls, errors, or assistant outputs were summarized, rewritten, or omitted.
+
 
 ## Setup
 
