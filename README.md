@@ -324,7 +324,7 @@ All protected endpoints require `Authorization: Bearer <token>`.
 
 ## Known Limitations
 
-- Production deployment (Phase 12) is not configured yet, as local development and verification were prioritized.
+- Production deployment is not configured yet
 
 ---
 
