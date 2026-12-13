@@ -1,0 +1,30 @@
+﻿
+> eventora-frontend@1.0.0 test
+> vitest run
+
+
+ RUN  v3.2.7 C:/Users/prath/OneDrive/Desktop/Event Booking System/frontend
+
+ ✓ tests/admin.test.tsx (3 tests) 2749ms
+   ✓ Admin Dashboard & Event Management UI > displays upcoming and past indicators, adds seats, and deletes events  1134ms
+   ✓ Admin Dashboard & Event Management UI > creates a new event and redirects back to Admin Dashboard  1200ms
+   ✓ Admin Dashboard & Event Management UI > loads and updates an existing event on EditEventPage  408ms
+ ✓ tests/discover.test.tsx (4 tests) 2586ms
+   ✓ Discover Events & Booking Modal > shows loading skeleton, then renders upcoming, sold-out, and past event states  662ms
+   ✓ Discover Events & Booking Modal > submits search filters and validates inverted price range before calling API  991ms
+   ✓ Discover Events & Booking Modal > validates booking ticket quantity, updates total, and reduces seats after booking  733ms
+ ✓ tests/auth.test.tsx (5 tests) 3224ms
+   ✓ Frontend Authentication & Role-Based Navigation > validates registration inputs and shows error without calling API  1254ms
+   ✓ Frontend Authentication & Role-Based Navigation > submits registration, disables button while pending, and navigates on success  1085ms
+   ✓ Frontend Authentication & Role-Based Navigation > displays API error when login fails  657ms
+ ✓ tests/bookings.test.tsx (3 tests) 1324ms
+   ✓ My Bookings Page > renders booking details and enforces cancellation button eligibility states  615ms
+   ✓ My Bookings Page > requires confirmation and updates booking status after cancellation  564ms
+ ✓ tests/App.test.tsx (1 test) 391ms
+   ✓ App shell > renders Eventora navigation and redirects unauthenticated root visits to Sign in  387ms
+
+ Test Files  5 passed (5)
+      Tests  16 passed (16)
+   Start at  18:47:30
+   Duration  55.92s (transform 992ms, setup 3.95s, collect 10.41s, tests 10.27s, environment 25.92s, prepare 1.79s)
+
