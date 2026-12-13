@@ -1,4 +1,4 @@
-# Eventora — Event Ticket Booking System
+# Eventora - Event Ticket Booking System
 
 Eventora is a full-stack event discovery and ticket booking platform built incrementally using Test-Driven Development (TDD), strict TypeScript, PostgreSQL/Prisma transactions, and React.
 
@@ -134,11 +134,20 @@ cp frontend/.env.example frontend/.env
 
 ### 3. Install Dependencies & Apply Migrations
 
+Install backend dependencies, generate the Prisma client, and apply database migrations:
+
 ```bash
 cd backend
 npm install
 npx prisma generate
 npx prisma migrate deploy
+```
+
+Install frontend dependencies:
+
+```bash
+cd frontend
+npm install
 ```
 
 Apply migrations to the isolated test database as well before running backend integration tests:
@@ -220,7 +229,7 @@ npm test
   - **Code coverage (`v8`)**: `94.12%` statements/lines (`881 / 936`), `85.71%` branches (`168 / 196`), `100%` functions (`68 / 68`)
   - Service layer coverage: `auth.service.ts` `100%`, `event.service.ts` `100%`, `booking.service.ts` `95.69%`
 - **Frontend** ([reports/frontend-test-report.txt](reports/frontend-test-report.txt)):
-  - **5 test files passed (5), 16 tests passed (16)** (React Testing Library suites covering login/registration, role-based routing, event discovery/filters, booking modal validation, booking history cancellation states, and admin event management)
+  - **5 test files passed (5), 17 tests passed (17)** (React Testing Library suites covering login/registration, expired-session handling, role-based routing, event discovery/filters, booking modal validation, booking history cancellation states, and admin event management)
 - **Formatting, Linting, Typechecking & Production Builds**: All passed with exit code `0` for both `backend/` and `frontend/`.
 
 ---
