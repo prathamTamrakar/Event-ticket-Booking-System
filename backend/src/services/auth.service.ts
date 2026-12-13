@@ -1,9 +1,9 @@
 import type { User } from '@prisma/client';
-import { ConflictError } from '../errors/AppError';
+import { ConflictError, UnauthorizedError } from '../errors/AppError';
 import { userRepository } from '../repositories/user.repository';
 import { signAccessToken } from '../utils/jwt';
-import { hashPassword } from '../utils/password';
-import type { RegisterInput } from '../validators/auth.validator';
+import { hashPassword, verifyPassword } from '../utils/password';
+import type { LoginInput, RegisterInput } from '../validators/auth.validator';
 
 export interface PublicUser {
   id: string;
@@ -18,13 +18,22 @@ export interface AuthResult {
   token: string;
 }
 
-function toPublicUser(user: User): PublicUser {
-  return {
-    id: user.id,
-    name: user.name,
+function buildAuthResult(user: User): AuthResult {
+  const token = signAccessToken({
+    sub: user.id,
     email: user.email,
     role: user.role,
-    createdAt: user.createdAt,
+  });
+
+  return {
+    user: {
+      id: user.id,
+      name: user.name,
+      email: user.email,
+      role: user.role,
+      createdAt: user.createdAt,
+    },
+    token,
   };
 }
 
@@ -45,15 +54,20 @@ export const authService = {
       passwordHash,
     });
 
-    const token = signAccessToken({
-      sub: user.id,
-      email: user.email,
-      role: user.role,
-    });
+    return buildAuthResult(user);
+  },
 
-    return {
-      user: toPublicUser(user),
-      token,
-    };
+  async login(input: LoginInput): Promise<AuthResult> {
+    const user = await userRepository.findByEmail(input.email);
+    if (!user) {
+      throw new UnauthorizedError('Invalid email or password');
+    }
+
+    const valid = await verifyPassword(input.password, user.passwordHash);
+    if (!valid) {
+      throw new UnauthorizedError('Invalid email or password');
+    }
+
+    return buildAuthResult(user);
   },
 };
