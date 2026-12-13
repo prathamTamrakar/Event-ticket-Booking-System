@@ -316,12 +316,15 @@ All protected endpoints require `Authorization: Bearer <token>`.
 
 ![Eventora My Bookings](screenshots/Screenshot%202026-12-13%20210745.png)
 
+### Admin Dashboard
+
+![Eventora Admin Dashboard](screenshots/Screenshot%202026-12-13%20214145.png.png)
+
 ---
 
 ## Known Limitations
 
 - Production deployment (Phase 12) is not configured yet, as local development and verification were prioritized.
-- Captured UI screenshots currently cover Sign In, Registration, Discover Events, and My Bookings; Admin Dashboard views are verified via integration/frontend tests.
 
 ---
 
