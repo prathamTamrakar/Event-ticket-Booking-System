@@ -3,6 +3,8 @@ import { prisma } from '../config/prisma';
 import { ConflictError, ForbiddenError, NotFoundError } from '../errors/AppError';
 import { bookingRepository } from '../repositories/booking.repository';
 
+import { toEventDto, type EventDto } from './event.service';
+
 export interface BookingDto {
   id: string;
   userId: string;
@@ -13,6 +15,10 @@ export interface BookingDto {
   status: 'CONFIRMED' | 'CANCELLED';
   bookedAt: Date;
   cancelledAt: Date | null;
+}
+
+export interface BookingWithEventDto extends BookingDto {
+  event: EventDto;
 }
 
 export function toBookingDto(booking: Booking): BookingDto {
@@ -112,5 +118,13 @@ export const bookingService = {
 
       return toBookingDto(cancelled);
     });
+  },
+
+  async getMyBookings(userId: string): Promise<BookingWithEventDto[]> {
+    const bookings = await bookingRepository.findByUserIdWithEvent(userId);
+    return bookings.map((booking) => ({
+      ...toBookingDto(booking),
+      event: toEventDto(booking.event),
+    }));
   },
 };

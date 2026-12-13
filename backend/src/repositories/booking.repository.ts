@@ -1,4 +1,5 @@
 import { Prisma, type Booking, type Event } from '@prisma/client';
+import { prisma } from '../config/prisma';
 
 export interface CreateBookingData {
   userId: string;
@@ -99,5 +100,13 @@ export const bookingRepository = {
 
   async findById(tx: Prisma.TransactionClient, bookingId: string): Promise<Booking | null> {
     return tx.booking.findUnique({ where: { id: bookingId } });
+  },
+
+  async findByUserIdWithEvent(userId: string) {
+    return prisma.booking.findMany({
+      where: { userId },
+      include: { event: true },
+      orderBy: { bookedAt: 'desc' },
+    });
   },
 };

@@ -34,4 +34,16 @@ export const bookingController = {
       next(error);
     }
   },
+
+  async listMine(req: Request, res: Response, next: NextFunction): Promise<void> {
+    try {
+      if (!req.user) {
+        throw new UnauthorizedError('Authentication required');
+      }
+      const bookings = await bookingService.getMyBookings(req.user.id);
+      res.status(200).json({ bookings });
+    } catch (error) {
+      next(error);
+    }
+  },
 };
