@@ -1,6 +1,6 @@
 import type { Booking } from '@prisma/client';
 import { prisma } from '../config/prisma';
-import { ConflictError, NotFoundError } from '../errors/AppError';
+import { ConflictError, ForbiddenError, NotFoundError } from '../errors/AppError';
 import { bookingRepository } from '../repositories/booking.repository';
 
 export interface BookingDto {
@@ -70,6 +70,47 @@ export const bookingService = {
       });
 
       return toBookingDto(booking);
+    });
+  },
+
+  async cancelBooking(userId: string, bookingId: string): Promise<BookingDto> {
+    return prisma.$transaction(async (tx) => {
+      const booking = await bookingRepository.findBookingWithEventById(tx, bookingId);
+      if (!booking) {
+        throw new NotFoundError('Booking not found');
+      }
+
+      if (booking.userId !== userId) {
+        throw new ForbiddenError('You can only cancel your own bookings');
+      }
+
+      if (booking.status === 'CANCELLED') {
+        throw new ConflictError('Booking is already cancelled');
+      }
+
+      const now = new Date();
+      if (booking.event.dateTime <= now) {
+        throw new ConflictError('Cannot cancel booking after event has started');
+      }
+
+      const flippedCount = await bookingRepository.markCancelledIfConfirmed(
+        tx,
+        bookingId,
+        userId,
+        now,
+      );
+      if (flippedCount === 0) {
+        throw new ConflictError('Booking is already cancelled');
+      }
+
+      await bookingRepository.restoreEventSeats(tx, booking.eventId, booking.tickets);
+
+      const cancelled = await bookingRepository.findById(tx, bookingId);
+      if (!cancelled) {
+        throw new NotFoundError('Booking not found');
+      }
+
+      return toBookingDto(cancelled);
     });
   },
 };

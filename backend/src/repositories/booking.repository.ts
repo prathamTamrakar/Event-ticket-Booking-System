@@ -56,4 +56,48 @@ export const bookingRepository = {
       },
     });
   },
+
+  async findBookingWithEventById(tx: Prisma.TransactionClient, bookingId: string) {
+    return tx.booking.findUnique({
+      where: { id: bookingId },
+      include: { event: true },
+    });
+  },
+
+  async markCancelledIfConfirmed(
+    tx: Prisma.TransactionClient,
+    bookingId: string,
+    userId: string,
+    cancelledAt: Date,
+  ): Promise<number> {
+    const result = await tx.booking.updateMany({
+      where: {
+        id: bookingId,
+        userId,
+        status: 'CONFIRMED',
+      },
+      data: {
+        status: 'CANCELLED',
+        cancelledAt,
+      },
+    });
+    return result.count;
+  },
+
+  async restoreEventSeats(
+    tx: Prisma.TransactionClient,
+    eventId: string,
+    tickets: number,
+  ): Promise<void> {
+    await tx.event.update({
+      where: { id: eventId },
+      data: {
+        seatsAvailable: { increment: tickets },
+      },
+    });
+  },
+
+  async findById(tx: Prisma.TransactionClient, bookingId: string): Promise<Booking | null> {
+    return tx.booking.findUnique({ where: { id: bookingId } });
+  },
 };

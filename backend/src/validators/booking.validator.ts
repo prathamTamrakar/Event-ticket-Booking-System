@@ -11,4 +11,8 @@ export const bookTicketsSchema = z.object({
     .max(100000, 'tickets exceeds maximum allowed per booking'),
 });
 
+export const bookingIdParamSchema = z.object({
+  id: z.string().uuid('Invalid booking id'),
+});
+
 export type BookTicketsInput = z.infer<typeof bookTicketsSchema>;
