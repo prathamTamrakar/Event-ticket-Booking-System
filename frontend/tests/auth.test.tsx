@@ -1,9 +1,16 @@
 import { render, screen, waitFor } from '@testing-library/react';
 import userEvent from '@testing-library/user-event';
+import { AxiosError } from 'axios';
 import { MemoryRouter } from 'react-router-dom';
 import { beforeEach, describe, expect, it, vi } from 'vitest';
 import App from '../src/App';
-import { authApi, eventsApi, TOKEN_STORAGE_KEY, USER_STORAGE_KEY } from '../src/services/api';
+import {
+  apiClient,
+  authApi,
+  eventsApi,
+  TOKEN_STORAGE_KEY,
+  USER_STORAGE_KEY,
+} from '../src/services/api';
 
 function renderAt(route: string) {
   return render(
@@ -134,5 +141,43 @@ describe('Frontend Authentication & Role-Based Navigation', () => {
       expect(screen.getByRole('heading', { name: /admin dashboard/i })).toBeInTheDocument();
       expect(screen.getByText(/no events created yet/i)).toBeInTheDocument();
     });
+  });
+
+  it('clears session and redirects to Sign in when a protected API returns 401', async () => {
+    vi.restoreAllMocks();
+    localStorage.setItem(TOKEN_STORAGE_KEY, 'expired-token');
+    localStorage.setItem(
+      USER_STORAGE_KEY,
+      JSON.stringify({
+        id: 'u-1',
+        name: 'Expired User',
+        email: 'expired@example.com',
+        role: 'USER',
+        createdAt: new Date().toISOString(),
+      }),
+    );
+
+    const originalAdapter = apiClient.defaults.adapter;
+    apiClient.defaults.adapter = async (config) => {
+      throw new AxiosError('Unauthorized', 'ERR_BAD_REQUEST', config, null, {
+        status: 401,
+        statusText: 'Unauthorized',
+        headers: {},
+        config,
+        data: { error: { message: 'Invalid or expired authentication token' } },
+      });
+    };
+
+    try {
+      renderAt('/');
+
+      await waitFor(() => {
+        expect(screen.getByRole('heading', { name: /sign in to eventora/i })).toBeInTheDocument();
+      });
+      expect(localStorage.getItem(TOKEN_STORAGE_KEY)).toBeNull();
+      expect(localStorage.getItem(USER_STORAGE_KEY)).toBeNull();
+    } finally {
+      apiClient.defaults.adapter = originalAdapter;
+    }
   });
 });
