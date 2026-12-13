@@ -4,6 +4,7 @@ import type { AuthResponse, Booking, BookingWithEvent, EventItem } from '../type
 const API_BASE_URL = import.meta.env.VITE_API_BASE_URL || 'http://localhost:4001/api';
 export const TOKEN_STORAGE_KEY = 'eventora_token';
 export const USER_STORAGE_KEY = 'eventora_user';
+export const UNAUTHORIZED_EVENT = 'eventora:unauthorized';
 
 export const apiClient = axios.create({
   baseURL: API_BASE_URL,
@@ -19,6 +20,22 @@ apiClient.interceptors.request.use((config) => {
   }
   return config;
 });
+
+apiClient.interceptors.response.use(
+  (response) => response,
+  (error) => {
+    if (
+      axios.isAxiosError(error) &&
+      error.response?.status === 401 &&
+      !error.config?.url?.startsWith('/auth/')
+    ) {
+      localStorage.removeItem(TOKEN_STORAGE_KEY);
+      localStorage.removeItem(USER_STORAGE_KEY);
+      window.dispatchEvent(new Event(UNAUTHORIZED_EVENT));
+    }
+    return Promise.reject(error);
+  },
+);
 
 export interface RegisterPayload {
   name: string;
