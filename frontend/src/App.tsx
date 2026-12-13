@@ -3,6 +3,7 @@ import { Layout } from './components/Layout';
 import { ProtectedRoute } from './components/ProtectedRoute';
 import { AuthProvider } from './context/AuthContext';
 import { ToastProvider } from './context/ToastContext';
+import { DiscoverEventsPage } from './pages/DiscoverEventsPage';
 import { LoginPage } from './pages/LoginPage';
 import { NotFoundPage } from './pages/NotFoundPage';
 import { RegisterPage } from './pages/RegisterPage';
@@ -27,7 +28,7 @@ export function AppRoutes() {
         path="/"
         element={
           <ProtectedRoute>
-            <PlaceholderPage title="Discover Events" />
+            <DiscoverEventsPage />
           </ProtectedRoute>
         }
       />
