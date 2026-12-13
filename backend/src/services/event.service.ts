@@ -1,7 +1,7 @@
 import type { Event } from '@prisma/client';
-import { ConflictError } from '../errors/AppError';
+import { ConflictError, NotFoundError } from '../errors/AppError';
 import { eventRepository } from '../repositories/event.repository';
-import type { CreateEventInput } from '../validators/event.validator';
+import type { CreateEventInput, UpdateEventInput } from '../validators/event.validator';
 
 export interface EventDto {
   id: string;
@@ -50,5 +50,31 @@ export const eventService = {
   async listEvents(includePast = false): Promise<EventDto[]> {
     const events = await eventRepository.findUpcoming(new Date(), includePast);
     return events.map(toEventDto);
+  },
+
+  async updateEvent(id: string, input: UpdateEventInput): Promise<EventDto> {
+    const existing = await eventRepository.findActiveById(id);
+    if (!existing) {
+      throw new NotFoundError('Event not found');
+    }
+
+    if (input.eventCode !== existing.eventCode) {
+      const codeOwner = await eventRepository.findByCode(input.eventCode);
+      if (codeOwner) {
+        throw new ConflictError('Event code already exists');
+      }
+    }
+
+    const updated = await eventRepository.update(id, input);
+    return toEventDto(updated);
+  },
+
+  async deleteEvent(id: string): Promise<void> {
+    const existing = await eventRepository.findActiveById(id);
+    if (!existing) {
+      throw new NotFoundError('Event not found');
+    }
+
+    await eventRepository.softDelete(id);
   },
 };
