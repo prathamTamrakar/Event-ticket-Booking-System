@@ -1,0 +1,30 @@
+import { z } from 'zod';
+
+const futureIsoDateSchema = z
+  .string()
+  .datetime({ message: 'dateTime must be a valid ISO-8601 UTC datetime' })
+  .transform((value) => new Date(value))
+  .refine((date) => date.getTime() > Date.now(), {
+    message: 'Event dateTime must be in the future',
+  });
+
+export const createEventSchema = z.object({
+  eventCode: z.string().trim().min(2, 'eventCode must be at least 2 characters').max(50),
+  name: z.string().trim().min(2, 'name must be at least 2 characters').max(150),
+  description: z.string().trim().max(2000).optional(),
+  venue: z.string().trim().min(2, 'venue must be at least 2 characters').max(200),
+  category: z.string().trim().min(2, 'category must be at least 2 characters').max(80),
+  dateTime: futureIsoDateSchema,
+  ticketPrice: z.coerce
+    .number()
+    .finite()
+    .min(0, 'ticketPrice must be zero or positive')
+    .max(1000000),
+  seatsAvailable: z
+    .number()
+    .int('seatsAvailable must be a whole number')
+    .min(0, 'seatsAvailable cannot be negative')
+    .max(1000000),
+});
+
+export type CreateEventInput = z.infer<typeof createEventSchema>;
