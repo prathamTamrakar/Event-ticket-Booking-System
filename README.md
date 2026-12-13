@@ -35,7 +35,7 @@ event-ticket-booking-system/
    docker compose up -d
    ```
 
-   This starts PostgreSQL 16 on port `5432` with `eventora_dev` and an isolated `eventora_test` database.
+   This starts PostgreSQL 16 on port `5433` with `eventora_dev` and an isolated `eventora_test` database.
 
 2. **Configure Backend Environment**
 
