@@ -11,8 +11,11 @@ const baseEventSchema = z.object({
   description: z.string().trim().max(2000).nullable().optional(),
   venue: z.string().trim().min(2, 'venue must be at least 2 characters').max(200),
   category: z.string().trim().min(2, 'category must be at least 2 characters').max(80),
-  ticketPrice: z.coerce
-    .number()
+  ticketPrice: z
+    .number({
+      required_error: 'ticketPrice is required',
+      invalid_type_error: 'ticketPrice must be a valid number',
+    })
     .finite()
     .min(0, 'ticketPrice must be zero or positive')
     .max(1000000),
