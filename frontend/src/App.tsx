@@ -3,6 +3,7 @@ import { Layout } from './components/Layout';
 import { ProtectedRoute } from './components/ProtectedRoute';
 import { AuthProvider } from './context/AuthContext';
 import { ToastProvider } from './context/ToastContext';
+import { AdminDashboardPage } from './pages/AdminDashboardPage';
 import { DiscoverEventsPage } from './pages/DiscoverEventsPage';
 import { LoginPage } from './pages/LoginPage';
 import { MyBookingsPage } from './pages/MyBookingsPage';
@@ -45,7 +46,7 @@ export function AppRoutes() {
         path="/admin"
         element={
           <ProtectedRoute requiredRole="ADMIN">
-            <PlaceholderPage title="Admin Dashboard" />
+            <AdminDashboardPage />
           </ProtectedRoute>
         }
       />
