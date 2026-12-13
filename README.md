@@ -298,6 +298,33 @@ All protected endpoints require `Authorization: Bearer <token>`.
 
 ---
 
+## Screenshots
+
+### Sign In
+
+![Eventora Sign In](screenshots/Screenshot%202026-12-13%20210758.png)
+
+### Create Account
+
+![Eventora Registration](screenshots/Screenshot%202026-12-13%20210809.png)
+
+### Discover Events
+
+![Eventora Discover Events](screenshots/Screenshot%202026-12-13%20212249.png)
+
+### My Bookings
+
+![Eventora My Bookings](screenshots/Screenshot%202026-12-13%20210745.png)
+
+---
+
+## Known Limitations
+
+- Production deployment (Phase 12) is not configured yet, as local development and verification were prioritized.
+- Captured UI screenshots currently cover Sign In, Registration, Discover Events, and My Bookings; Admin Dashboard views are verified via integration/frontend tests.
+
+---
+
 ## My AI Usage
 
 Google Antigravity was used as a pair-programming assistant throughout this project:
