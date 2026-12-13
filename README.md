@@ -312,8 +312,6 @@ Google Antigravity was used as a pair-programming assistant throughout this proj
 - Every phase, architectural decision, Git push, and test run was reviewed and approved before proceeding.
 - **Co-Author Attribution Correction**: The initial five Phase 0 commits mistakenly used `AI@users.noreply.github.com` in the `Co-authored-by` trailer (which maps to an unrelated GitHub user). With explicit approval, those five commits were rewritten using `git filter-branch --msg-filter` to update only the co-author email to `antigravity@ai.example`, preserving all original commit subjects, file trees, authors, timestamps, and commit order, and synced to `origin/main` with `git push --force-with-lease`. All subsequent AI-assisted commits use `Co-authored-by: Google Antigravity <antigravity@ai.example>`.
 
-*(Personal reflection: [Add your own brief reflection on what worked well, what you verified manually, and any trade-offs you evaluated during review].)*
-
 ---
 
 ## Deployment Information
