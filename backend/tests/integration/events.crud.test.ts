@@ -171,6 +171,22 @@ describe('Events API - Create and List', () => {
           seatsAvailable: 10,
         });
       expect(pastDateRes.status).toBe(400);
+
+      for (const badPrice of ['', false, null, '15']) {
+        const nonNumericPriceRes = await request(app)
+          .post('/api/events')
+          .set('Authorization', `Bearer ${token}`)
+          .send({
+            eventCode: 'BAD-004',
+            name: 'Non-Numeric Price Event',
+            venue: 'Hall A',
+            category: 'Music',
+            dateTime: futureDateIso(5),
+            ticketPrice: badPrice,
+            seatsAvailable: 10,
+          });
+        expect(nonNumericPriceRes.status).toBe(400);
+      }
     });
   });
 
