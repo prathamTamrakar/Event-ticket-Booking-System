@@ -102,7 +102,11 @@ export const searchEventsQuerySchema = z
         message: 'startDate cannot be after endDate',
       });
     }
-    if (data.minPrice !== undefined && data.maxPrice !== undefined && data.minPrice > data.maxPrice) {
+    if (
+      data.minPrice !== undefined &&
+      data.maxPrice !== undefined &&
+      data.minPrice > data.maxPrice
+    ) {
       ctx.addIssue({
         code: z.ZodIssueCode.custom,
         path: ['minPrice'],

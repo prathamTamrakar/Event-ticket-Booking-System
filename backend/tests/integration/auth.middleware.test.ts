@@ -98,9 +98,7 @@ describe('Authentication and role authorization middleware', () => {
     });
     const token = signAccessToken({ sub: user.id, email: user.email, role: user.role });
 
-    const response = await request(app)
-      .get('/protected')
-      .set('Authorization', `Bearer ${token}`);
+    const response = await request(app).get('/protected').set('Authorization', `Bearer ${token}`);
 
     expect(response.status).toBe(200);
     expect(response.body.user).toEqual({
@@ -121,9 +119,7 @@ describe('Authentication and role authorization middleware', () => {
     });
     const token = signAccessToken({ sub: user.id, email: user.email, role: user.role });
 
-    const response = await request(app)
-      .get('/admin-only')
-      .set('Authorization', `Bearer ${token}`);
+    const response = await request(app).get('/admin-only').set('Authorization', `Bearer ${token}`);
     expect(response.status).toBe(403);
   });
 
@@ -138,9 +134,7 @@ describe('Authentication and role authorization middleware', () => {
     });
     const token = signAccessToken({ sub: admin.id, email: admin.email, role: admin.role });
 
-    const response = await request(app)
-      .get('/admin-only')
-      .set('Authorization', `Bearer ${token}`);
+    const response = await request(app).get('/admin-only').set('Authorization', `Bearer ${token}`);
 
     expect(response.status).toBe(200);
     expect(response.body).toEqual({ ok: true, adminId: admin.id });

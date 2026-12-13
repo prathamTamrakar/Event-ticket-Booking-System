@@ -9,9 +9,7 @@ export async function resetDatabase(): Promise<void> {
     throw new Error('Refusing to reset database outside the isolated eventora_test database');
   }
 
-  await prisma.$executeRawUnsafe(
-    'TRUNCATE TABLE bookings, events, users RESTART IDENTITY CASCADE',
-  );
+  await prisma.$executeRawUnsafe('TRUNCATE TABLE bookings, events, users RESTART IDENTITY CASCADE');
 }
 
 /**

@@ -89,15 +89,17 @@ describe('Events API - Create and List', () => {
     });
 
     it('rejects unauthenticated event creation with 401', async () => {
-      const response = await request(app).post('/api/events').send({
-        eventCode: 'MUSIC-101',
-        name: 'Indie Night',
-        venue: 'City Hall',
-        category: 'Music',
-        dateTime: futureDateIso(5),
-        ticketPrice: 25,
-        seatsAvailable: 50,
-      });
+      const response = await request(app)
+        .post('/api/events')
+        .send({
+          eventCode: 'MUSIC-101',
+          name: 'Indie Night',
+          venue: 'City Hall',
+          category: 'Music',
+          dateTime: futureDateIso(5),
+          ticketPrice: 25,
+          seatsAvailable: 50,
+        });
 
       expect(response.status).toBe(401);
     });

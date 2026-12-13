@@ -112,7 +112,13 @@ describe('POST /api/events/:id/book', () => {
       },
     });
 
-    for (const payload of [{ tickets: 0 }, { tickets: -2 }, { tickets: 1.5 }, { tickets: '2' }, {}]) {
+    for (const payload of [
+      { tickets: 0 },
+      { tickets: -2 },
+      { tickets: 1.5 },
+      { tickets: '2' },
+      {},
+    ]) {
       const response = await request(app)
         .post(`/api/events/${event.id}/book`)
         .set('Authorization', `Bearer ${token}`)

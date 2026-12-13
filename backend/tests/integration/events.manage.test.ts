@@ -190,9 +190,7 @@ describe('Events API - Update and Delete', () => {
 
       expect(delRes.status).toBe(200);
 
-      const listRes = await request(app)
-        .get('/api/events')
-        .set('Authorization', `Bearer ${token}`);
+      const listRes = await request(app).get('/api/events').set('Authorization', `Bearer ${token}`);
       expect(listRes.body.events).toHaveLength(0);
 
       const secondDel = await request(app)

@@ -81,11 +81,7 @@ export function EventForm({ mode, initialEvent, submitLabel, onSubmit }: EventFo
     }
 
     const parsedSeats = Number(seatsAvailable);
-    if (
-      seatsAvailable.trim() === '' ||
-      !Number.isInteger(parsedSeats) ||
-      parsedSeats < 0
-    ) {
+    if (seatsAvailable.trim() === '' || !Number.isInteger(parsedSeats) || parsedSeats < 0) {
       setError('Available seats must be a non-negative whole number.');
       return;
     }

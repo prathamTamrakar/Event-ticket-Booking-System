@@ -102,11 +102,7 @@ export function Navbar() {
             <Calendar className="h-4 w-4" />
             Discover Events
           </NavLink>
-          <NavLink
-            to="/my-bookings"
-            className={navLinkClass}
-            onClick={() => setMobileOpen(false)}
-          >
+          <NavLink to="/my-bookings" className={navLinkClass} onClick={() => setMobileOpen(false)}>
             <Ticket className="h-4 w-4" />
             My Bookings
           </NavLink>

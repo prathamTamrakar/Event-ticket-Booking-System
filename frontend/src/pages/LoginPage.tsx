@@ -52,7 +52,9 @@ export function LoginPage() {
     <Layout>
       <div className="mx-auto max-w-md py-8">
         <div className="rounded-xl border border-slate-200 bg-white p-6 sm:p-8 shadow-sm">
-          <h1 className="text-2xl font-semibold tracking-tight text-slate-900">Sign in to Eventora</h1>
+          <h1 className="text-2xl font-semibold tracking-tight text-slate-900">
+            Sign in to Eventora
+          </h1>
           <p className="mt-1.5 text-sm text-slate-600">
             Access upcoming events and manage your ticket bookings.
           </p>

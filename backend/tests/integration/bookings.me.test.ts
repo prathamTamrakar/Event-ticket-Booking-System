@@ -113,7 +113,14 @@ describe('GET /api/bookings/me', () => {
       true,
     );
 
-    const byId = new Map<string, { status: string; totalPrice: number; event: { eventCode: string; name: string; venue: string } }>(
+    const byId = new Map<
+      string,
+      {
+        status: string;
+        totalPrice: number;
+        event: { eventCode: string; name: string; venue: string };
+      }
+    >(
       response.body.bookings.map(
         (b: {
           id: string;

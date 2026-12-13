@@ -56,7 +56,9 @@ export function RegisterPage() {
     <Layout>
       <div className="mx-auto max-w-md py-8">
         <div className="rounded-xl border border-slate-200 bg-white p-6 sm:p-8 shadow-sm">
-          <h1 className="text-2xl font-semibold tracking-tight text-slate-900">Create your account</h1>
+          <h1 className="text-2xl font-semibold tracking-tight text-slate-900">
+            Create your account
+          </h1>
           <p className="mt-1.5 text-sm text-slate-600">
             Join Eventora to discover and book live events.
           </p>
@@ -102,7 +104,10 @@ export function RegisterPage() {
             </div>
 
             <div>
-              <label htmlFor="register-password" className="block text-sm font-medium text-slate-700">
+              <label
+                htmlFor="register-password"
+                className="block text-sm font-medium text-slate-700"
+              >
                 Password
               </label>
               <input

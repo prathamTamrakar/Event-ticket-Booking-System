@@ -3,12 +3,7 @@ import userEvent from '@testing-library/user-event';
 import { MemoryRouter } from 'react-router-dom';
 import { beforeEach, describe, expect, it, vi } from 'vitest';
 import App from '../src/App';
-import {
-  bookingsApi,
-  eventsApi,
-  TOKEN_STORAGE_KEY,
-  USER_STORAGE_KEY,
-} from '../src/services/api';
+import { bookingsApi, eventsApi, TOKEN_STORAGE_KEY, USER_STORAGE_KEY } from '../src/services/api';
 import type { EventItem } from '../src/types/api';
 
 function signInAsUser() {
@@ -127,7 +122,9 @@ describe('Discover Events & Booking Modal', () => {
     await user.type(screen.getByLabelText(/max price/i), '100');
     await user.click(screen.getByRole('button', { name: /apply filters/i }));
 
-    expect(screen.getByRole('alert')).toHaveTextContent(/minimum price cannot exceed maximum price/i);
+    expect(screen.getByRole('alert')).toHaveTextContent(
+      /minimum price cannot exceed maximum price/i,
+    );
     expect(searchSpy).not.toHaveBeenCalled();
 
     await user.clear(screen.getByLabelText(/min price/i));
