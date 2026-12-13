@@ -75,13 +75,15 @@ export function EditEventPage() {
         <div>
           <Link
             to="/admin"
-            className="inline-flex items-center gap-1.5 text-sm font-medium text-slate-600 hover:text-slate-900"
+            className="inline-flex items-center gap-1.5 text-sm font-medium text-slate-600 hover:text-violet-700"
           >
             <ArrowLeft className="h-4 w-4" />
             Back to Admin Dashboard
           </Link>
-          <h1 className="mt-3 text-2xl font-semibold tracking-tight text-slate-900">Edit Event</h1>
-          <p className="mt-1 text-sm text-slate-600">
+          <h1 className="mt-3 text-2xl sm:text-3xl font-bold tracking-tight text-slate-900">
+            Edit Event
+          </h1>
+          <p className="mt-1 text-sm text-slate-500">
             Update event schedule, venue, pricing, or capacity.
           </p>
         </div>
@@ -91,18 +93,18 @@ export function EditEventPage() {
         ) : loadError || !event ? (
           <div
             role="alert"
-            className="rounded-xl border border-rose-200 bg-rose-50 p-6 text-center"
+            className="rounded-2xl border border-rose-200 bg-rose-50 p-6 text-center"
           >
             <p className="text-sm font-medium text-rose-900">{loadError ?? 'Event not found.'}</p>
             <Link
               to="/admin"
-              className="mt-3 inline-flex items-center rounded-lg bg-rose-600 px-4 py-2 text-sm font-medium text-white hover:bg-rose-700"
+              className="mt-3 inline-flex items-center rounded-xl bg-rose-600 px-4 py-2 text-sm font-semibold text-white hover:bg-rose-700"
             >
               Return to Admin Dashboard
             </Link>
           </div>
         ) : (
-          <div className="rounded-xl border border-slate-200 bg-white p-6 sm:p-8 shadow-sm">
+          <div className="rounded-2xl border border-slate-200/80 bg-white p-6 sm:p-8 shadow-sm">
             <EventForm
               mode="edit"
               initialEvent={event}

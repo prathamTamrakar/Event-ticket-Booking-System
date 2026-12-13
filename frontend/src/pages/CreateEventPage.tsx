@@ -26,20 +26,20 @@ export function CreateEventPage() {
         <div>
           <Link
             to="/admin"
-            className="inline-flex items-center gap-1.5 text-sm font-medium text-slate-600 hover:text-slate-900"
+            className="inline-flex items-center gap-1.5 text-sm font-medium text-slate-600 hover:text-violet-700"
           >
             <ArrowLeft className="h-4 w-4" />
             Back to Admin Dashboard
           </Link>
-          <h1 className="mt-3 text-2xl font-semibold tracking-tight text-slate-900">
+          <h1 className="mt-3 text-2xl sm:text-3xl font-bold tracking-tight text-slate-900">
             Create Event
           </h1>
-          <p className="mt-1 text-sm text-slate-600">
+          <p className="mt-1 text-sm text-slate-500">
             Publish a new upcoming event and configure ticket pricing and capacity.
           </p>
         </div>
 
-        <div className="rounded-xl border border-slate-200 bg-white p-6 sm:p-8 shadow-sm">
+        <div className="rounded-2xl border border-slate-200/80 bg-white p-6 sm:p-8 shadow-sm">
           <EventForm mode="create" submitLabel="Create Event" onSubmit={handleCreate} />
         </div>
       </div>

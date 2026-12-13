@@ -105,12 +105,15 @@ export function EventForm({ mode, initialEvent, submitLabel, onSubmit }: EventFo
     }
   };
 
+  const inputClass =
+    'mt-1.5 block w-full rounded-xl border border-slate-200 bg-slate-50/50 px-3.5 py-2.5 text-sm text-slate-900 placeholder:text-slate-400 focus:border-violet-500 focus:bg-white focus:outline-none focus:ring-2 focus:ring-violet-500/20';
+
   return (
     <form onSubmit={handleSubmit} noValidate className="space-y-5">
       {error && (
         <div
           role="alert"
-          className="rounded-lg border border-rose-200 bg-rose-50 px-4 py-3 text-sm text-rose-800"
+          className="rounded-xl border border-rose-200 bg-rose-50 px-4 py-3 text-sm text-rose-800"
         >
           {error}
         </div>
@@ -127,7 +130,7 @@ export function EventForm({ mode, initialEvent, submitLabel, onSubmit }: EventFo
             value={eventCode}
             onChange={(e) => setEventCode(e.target.value)}
             placeholder="EVT-2026"
-            className="mt-1.5 block w-full rounded-lg border border-slate-300 px-3.5 py-2 text-sm text-slate-900 focus:border-indigo-500 focus:outline-none focus:ring-2 focus:ring-indigo-500/20"
+            className={inputClass}
           />
         </div>
 
@@ -142,7 +145,7 @@ export function EventForm({ mode, initialEvent, submitLabel, onSubmit }: EventFo
             value={category}
             onChange={(e) => setCategory(e.target.value)}
             placeholder="Technology"
-            className="mt-1.5 block w-full rounded-lg border border-slate-300 px-3.5 py-2 text-sm text-slate-900 focus:border-indigo-500 focus:outline-none focus:ring-2 focus:ring-indigo-500/20"
+            className={inputClass}
           />
           <datalist id="eventora-categories">
             {SUGGESTED_CATEGORIES.map((cat) => (
@@ -162,7 +165,7 @@ export function EventForm({ mode, initialEvent, submitLabel, onSubmit }: EventFo
           value={name}
           onChange={(e) => setName(e.target.value)}
           placeholder="Cloud Native Summit"
-          className="mt-1.5 block w-full rounded-lg border border-slate-300 px-3.5 py-2 text-sm text-slate-900 focus:border-indigo-500 focus:outline-none focus:ring-2 focus:ring-indigo-500/20"
+          className={inputClass}
         />
       </div>
 
@@ -176,7 +179,7 @@ export function EventForm({ mode, initialEvent, submitLabel, onSubmit }: EventFo
           value={description}
           onChange={(e) => setDescription(e.target.value)}
           placeholder="Brief overview of speakers, schedule, or highlights..."
-          className="mt-1.5 block w-full rounded-lg border border-slate-300 px-3.5 py-2 text-sm text-slate-900 focus:border-indigo-500 focus:outline-none focus:ring-2 focus:ring-indigo-500/20"
+          className={inputClass}
         />
       </div>
 
@@ -191,7 +194,7 @@ export function EventForm({ mode, initialEvent, submitLabel, onSubmit }: EventFo
             value={venue}
             onChange={(e) => setVenue(e.target.value)}
             placeholder="Bengaluru Convention Centre"
-            className="mt-1.5 block w-full rounded-lg border border-slate-300 px-3.5 py-2 text-sm text-slate-900 focus:border-indigo-500 focus:outline-none focus:ring-2 focus:ring-indigo-500/20"
+            className={inputClass}
           />
         </div>
 
@@ -204,7 +207,7 @@ export function EventForm({ mode, initialEvent, submitLabel, onSubmit }: EventFo
             type="datetime-local"
             value={dateTimeLocal}
             onChange={(e) => setDateTimeLocal(e.target.value)}
-            className="mt-1.5 block w-full rounded-lg border border-slate-300 px-3.5 py-2 text-sm text-slate-900 focus:border-indigo-500 focus:outline-none focus:ring-2 focus:ring-indigo-500/20"
+            className={inputClass}
           />
         </div>
       </div>
@@ -222,7 +225,7 @@ export function EventForm({ mode, initialEvent, submitLabel, onSubmit }: EventFo
             value={ticketPrice}
             onChange={(e) => setTicketPrice(e.target.value)}
             placeholder="499.00"
-            className="mt-1.5 block w-full rounded-lg border border-slate-300 px-3.5 py-2 text-sm text-slate-900 focus:border-indigo-500 focus:outline-none focus:ring-2 focus:ring-indigo-500/20"
+            className={inputClass}
           />
         </div>
 
@@ -238,22 +241,22 @@ export function EventForm({ mode, initialEvent, submitLabel, onSubmit }: EventFo
             value={seatsAvailable}
             onChange={(e) => setSeatsAvailable(e.target.value)}
             placeholder="100"
-            className="mt-1.5 block w-full rounded-lg border border-slate-300 px-3.5 py-2 text-sm text-slate-900 focus:border-indigo-500 focus:outline-none focus:ring-2 focus:ring-indigo-500/20"
+            className={inputClass}
           />
         </div>
       </div>
 
-      <div className="flex justify-end gap-3 border-t border-slate-200 pt-5">
+      <div className="flex justify-end gap-3 border-t border-slate-100 pt-5">
         <Link
           to="/admin"
-          className="rounded-lg border border-slate-300 bg-white px-4 py-2 text-sm font-medium text-slate-700 hover:bg-slate-50"
+          className="rounded-xl border border-slate-200 bg-white px-4 py-2.5 text-sm font-medium text-slate-700 hover:bg-slate-50"
         >
           Cancel
         </Link>
         <button
           type="submit"
           disabled={isSubmitting}
-          className="rounded-lg bg-indigo-600 px-5 py-2 text-sm font-medium text-white hover:bg-indigo-700 disabled:cursor-not-allowed disabled:opacity-60 transition-colors"
+          className="rounded-xl bg-violet-600 px-5 py-2.5 text-sm font-semibold text-white shadow-sm shadow-violet-200 hover:bg-violet-700 disabled:cursor-not-allowed disabled:opacity-60 transition-colors"
         >
           {isSubmitting ? 'Saving...' : submitLabel}
         </button>
