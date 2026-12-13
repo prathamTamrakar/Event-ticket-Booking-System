@@ -1,7 +1,11 @@
 import { Prisma, type Event } from '@prisma/client';
 import { prisma } from '../config/prisma';
 import { ConflictError } from '../errors/AppError';
-import type { CreateEventInput, UpdateEventInput } from '../validators/event.validator';
+import type {
+  CreateEventInput,
+  SearchEventsInput,
+  UpdateEventInput,
+} from '../validators/event.validator';
 
 function mapCreateOrUpdateData(input: CreateEventInput | UpdateEventInput) {
   return {
@@ -34,6 +38,37 @@ export const eventRepository = {
         deletedAt: null,
         ...(includePast ? {} : { dateTime: { gt: now } }),
       },
+      orderBy: { dateTime: 'asc' },
+    });
+  },
+
+  async search(filters: SearchEventsInput, now: Date): Promise<Event[]> {
+    const conditions: Prisma.EventWhereInput[] = [{ deletedAt: null }, { dateTime: { gt: now } }];
+
+    if (filters.name) {
+      conditions.push({ name: { contains: filters.name, mode: 'insensitive' } });
+    }
+    if (filters.venue) {
+      conditions.push({ venue: { contains: filters.venue, mode: 'insensitive' } });
+    }
+    if (filters.category) {
+      conditions.push({ category: { equals: filters.category, mode: 'insensitive' } });
+    }
+    if (filters.startDate) {
+      conditions.push({ dateTime: { gte: filters.startDate } });
+    }
+    if (filters.endDate) {
+      conditions.push({ dateTime: { lte: filters.endDate } });
+    }
+    if (filters.minPrice !== undefined) {
+      conditions.push({ ticketPrice: { gte: new Prisma.Decimal(filters.minPrice.toFixed(2)) } });
+    }
+    if (filters.maxPrice !== undefined) {
+      conditions.push({ ticketPrice: { lte: new Prisma.Decimal(filters.maxPrice.toFixed(2)) } });
+    }
+
+    return prisma.event.findMany({
+      where: { AND: conditions },
       orderBy: { dateTime: 'asc' },
     });
   },

@@ -1,7 +1,11 @@
 import type { Event } from '@prisma/client';
 import { ConflictError, NotFoundError } from '../errors/AppError';
 import { eventRepository } from '../repositories/event.repository';
-import type { CreateEventInput, UpdateEventInput } from '../validators/event.validator';
+import type {
+  CreateEventInput,
+  SearchEventsInput,
+  UpdateEventInput,
+} from '../validators/event.validator';
 
 export interface EventDto {
   id: string;
@@ -49,6 +53,11 @@ export const eventService = {
 
   async listEvents(includePast = false): Promise<EventDto[]> {
     const events = await eventRepository.findUpcoming(new Date(), includePast);
+    return events.map(toEventDto);
+  },
+
+  async searchEvents(filters: SearchEventsInput): Promise<EventDto[]> {
+    const events = await eventRepository.search(filters, new Date());
     return events.map(toEventDto);
   },
 

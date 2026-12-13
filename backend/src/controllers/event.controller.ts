@@ -3,6 +3,7 @@ import { eventService } from '../services/event.service';
 import {
   createEventSchema,
   eventIdParamSchema,
+  searchEventsQuerySchema,
   updateEventSchema,
 } from '../validators/event.validator';
 
@@ -24,6 +25,16 @@ export const eventController = {
     try {
       const includePast = req.user?.role === 'ADMIN' && req.query.includePast === 'true';
       const events = await eventService.listEvents(includePast);
+      res.status(200).json({ events });
+    } catch (error) {
+      next(error);
+    }
+  },
+
+  async search(req: Request, res: Response, next: NextFunction): Promise<void> {
+    try {
+      const filters = searchEventsQuerySchema.parse(req.query);
+      const events = await eventService.searchEvents(filters);
       res.status(200).json({ events });
     } catch (error) {
       next(error);
